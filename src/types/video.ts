@@ -1,9 +1,9 @@
-export type Video = {
+export interface VideoData {
   id: string;
-  title: string;
-  author: string;
-  cover: string;
-  src: string;
-  likes: number;
-  liked: boolean;
-};
+  videoUrl: string;
+  authorName: string;
+  description: string;
+  likesCount: number;
+  commentsCount: number;
+  sharesCount: number;
+}

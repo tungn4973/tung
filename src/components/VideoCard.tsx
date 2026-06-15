@@ -1,8 +1,8 @@
 'use client';
 
 import React, { useEffect, useRef, useState } from 'react';
-import { VideoData } from '@/types/video';
-
+// Nếu file type nằm ở src/types/video.ts
+import { VideoData } from '../types/video'; 
 interface VideoCardProps {
   video: VideoData;
 }
@@ -11,7 +11,7 @@ export default function VideoCard({ video }: VideoCardProps) {
   const videoRef = useRef<HTMLVideoElement>(null);
   const [isPlaying, setIsPlaying] = useState(false);
   const [isLiked, setIsLiked] = useState(false);
-  const [likes, setLikes] = useState(video.likesCount);
+  const [likes, setLikes] = useState<number>(video.likesCount);
 
   // 1. Logic xử lý Tự động Play/Pause khi cuộn (Bonus)
   useEffect(() => {
