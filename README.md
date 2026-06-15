@@ -1,36 +1,16 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+## Giải thích Logic xử lý Play/Pause khi cuộn trang (Auto-play on Scroll)
 
-## Getting Started
+Để đạt hiệu năng tối ưu và tránh tình trạng nhiều video cùng phát một lúc gây thắt nút cổ chai (bottleneck) hệ thống, ứng dụng sử dụng **Intersection Observer API** thay vì lắng nghe sự kiện `window.onscroll` truyền thống.
 
-First, run the development server:
+1. **Khởi tạo Bộ quan sát (Observer):**
+   Mỗi `VideoCard` sẽ tự quản lý một `Intersection Observer` riêng thông qua React `useEffect`. Bộ quan sát này sẽ theo dõi phần tử DOM `<video>`.
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+2. **Cấu hình Threshold:**
+   Cấu hình `threshold: 0.6`, nghĩa là sự kiện kích hoạt (trigger) chỉ xảy ra khi **ít nhất 60% diện tích** của thẻ video đó lọt vào vùng nhìn thấy (Viewport) của người dùng.
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+3. **Cơ chế hoạt động:**
+   - **Khi cuộn tới (isIntersecting = true):** Video chiếm phần lớn màn hình sẽ kích hoạt hàm `video.play()`. Đồng thời cập nhật state `isPlaying = true`.
+   - **Khi cuộn qua (isIntersecting = false):** Ngay khi video bị đẩy ra khỏi khung nhìn, hàm `video.pause()` lập tức được gọi giúp giải phóng bộ nhớ đệm và CPU.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
-
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
-
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+4. **Tối ưu dọn dẹp (Cleanup):**
+   Khi Component bị unmount, hàm dọn dẹp `observer.unobserve()` được gọi để tránh rò rỉ bộ nhớ (Memory leak).# tung
