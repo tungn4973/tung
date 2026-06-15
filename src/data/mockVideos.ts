@@ -21,7 +21,7 @@ export const MOCK_VIDEOS: VideoData[] = [
   },
   {
     id: '3',
-    videoUrl: 'https://media.w3.org/2010/05/sintel/trailer.mp4',
+    videoUrl: 'https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4',
     authorName: 'sintel_official',
     description: 'Trailer bộ phim hoạt hình ngắn Sintel đầy cảm xúc độc quyền ⚔️🐉 #sintel #movie #cgi',
     likesCount: 890,

@@ -12,6 +12,7 @@ export default function VideoCard({ video }: VideoCardProps) {
   const [isPlaying, setIsPlaying] = useState(false);
   const [isLiked, setIsLiked] = useState(false);
   const [likes, setLikes] = useState<number>(video.likesCount);
+  const [isMuted, setIsMuted] = useState(true);
 
   // 1. Logic xử lý Tự động Play/Pause khi cuộn (Bonus)
   useEffect(() => {
@@ -59,6 +60,15 @@ export default function VideoCard({ video }: VideoCardProps) {
     setIsLiked((v) => !v);
   };
 
+  // 4. Logic xử lý Mute/Unmute
+  const handleToggleMute = (e: React.MouseEvent<HTMLButtonElement>) => {
+    e.stopPropagation();
+    if (videoRef.current) {
+      videoRef.current.muted = !isMuted;
+      setIsMuted(!isMuted);
+    }
+  };
+
   return (
     <div className="snap-start w-full h-full flex justify-center items-center bg-black relative border-b border-zinc-900">
       {/* Khung video cố định tỉ lệ 9:16 chuẩn short-video */}
@@ -68,11 +78,24 @@ export default function VideoCard({ video }: VideoCardProps) {
           ref={videoRef}
           src={video.videoUrl}
           loop
-          muted // Khuyến khích để muted vì trình duyệt thường chặn autoplay có tiếng
+          muted={isMuted}
           playsInline
           onClick={handleVideoClick}
           className="w-full h-full object-cover cursor-pointer"
         />
+
+        {/* Nút Mute/Unmute (Góc trên phải) */}
+        <button
+          onClick={handleToggleMute}
+          className="absolute top-4 right-4 w-10 h-10 rounded-full bg-white/30 backdrop-blur-md flex items-center justify-center hover:bg-white/50 transition-colors z-20"
+          aria-label={isMuted ? 'Bật tiếng' : 'Tắt tiếng'}
+        >
+          {isMuted ? (
+            <span className="text-white text-lg">🔇</span>
+          ) : (
+            <span className="text-white text-lg">🔊</span>
+          )}
+        </button>
 
         {/* Nút Play hiển thị đè lên khi pause */}
         {!isPlaying && (
@@ -98,12 +121,12 @@ export default function VideoCard({ video }: VideoCardProps) {
             <button
               onClick={handleLikeToggle}
               aria-pressed={isLiked}
-              className="w-12 h-12 rounded-full flex items-center justify-center bg-zinc-800/60 backdrop-blur-md transition-all duration-300 active:scale-75 focus:outline-none focus:ring-2 focus:ring-red-500"
+              className="p-1 text-white transition-colors focus:outline-none"
             >
               <svg
                 xmlns="http://www.w3.org/2000/svg"
                 viewBox="0 0 24 24"
-                className={`w-6 h-6 transition-colors ${isLiked ? 'text-red-500' : 'text-white'}`}
+                className={`w-8 h-8 transition-colors ${isLiked ? 'text-red-500' : 'text-white'}`}
                 fill={isLiked ? 'currentColor' : 'none'}
                 stroke="currentColor"
                 strokeWidth="1.5"
