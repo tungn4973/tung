@@ -53,13 +53,10 @@ export default function VideoCard({ video }: VideoCardProps) {
   };
 
   // 3. Logic xử lý nút Like (Bonus)
-  const handleLikeToggle = () => {
-    if (isLiked) {
-      setLikes((prev) => prev - 1);
-    } else {
-      setLikes((prev) => prev + 1);
-    }
-    setIsLiked(!isLiked);
+  const handleLikeToggle = (e: React.MouseEvent<HTMLButtonElement>) => {
+    e.stopPropagation();
+    setLikes((prev) => prev + (isLiked ? -1 : 1));
+    setIsLiked((v) => !v);
   };
 
   return (
@@ -100,11 +97,20 @@ export default function VideoCard({ video }: VideoCardProps) {
           <div className="flex flex-col items-center">
             <button
               onClick={handleLikeToggle}
-              className={`w-12 h-12 rounded-full flex items-center justify-center bg-zinc-800/60 backdrop-blur-md text-xl transition-all duration-300 active:scale-75 ${
-                isLiked ? 'text-red-500 scale-110' : 'text-white'
-              }`}
+              aria-pressed={isLiked}
+              className="w-12 h-12 rounded-full flex items-center justify-center bg-zinc-800/60 backdrop-blur-md transition-all duration-300 active:scale-75 focus:outline-none focus:ring-2 focus:ring-red-500"
             >
-              ❤️
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                viewBox="0 0 24 24"
+                className={`w-6 h-6 transition-colors ${isLiked ? 'text-red-500' : 'text-white'}`}
+                fill={isLiked ? 'currentColor' : 'none'}
+                stroke="currentColor"
+                strokeWidth="1.5"
+                aria-hidden="true"
+              >
+                <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 6 3.99 4 6.5 4 8.04 4 9.54 4.81 10.4 6.09 11.26 4.81 12.76 4 14.3 4 16.81 4 18.8 6 18.8 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" />
+              </svg>
             </button>
             <span className="text-white text-xs mt-1 drop-shadow">{likes}</span>
           </div>
